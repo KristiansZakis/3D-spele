@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://wfjsl6snwioy"]
+
+[ext_resource type="Script" uid="uid://c4s643xucb0aw" path="res://scripts/evo.gd" id="1_swk1k"]
+[ext_resource type="ArrayMesh" uid="uid://ie3ehbfh37x6" path="res://models/car_evo_2.res" id="2_s12ls"]
+[ext_resource type="Script" uid="uid://bjwrrxj4fj1at" path="res://scripts/chase_camera.gd" id="3_cam"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(3.6, 2, 8.4)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wheel"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tire"]
+albedo_color = Color(0.08, 0.08, 0.08, 1)
+roughness = 0.9
+
+[node name="evo" type="VehicleBody3D" unique_id=1793409503]
+mass = 1230.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, -0.5, 0)
+linear_damp = 0.05
+angular_damp = 0.5
+engine_force = 10000.0
+script = ExtResource("1_swk1k")
+max_engine_force = 8450.0
+max_speed = 120.0
+max_steer_angle = 0.2
+min_steer_angle = 0.05
+steer_full_speed = 40.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=344700941]
+mesh = ExtResource("2_s12ls")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1176639808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0.03)
+shape = SubResource("BoxShape3D_body")
+
+[node name="right_front_wheel" type="VehicleWheel3D" parent="." unique_id=849063422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, -0.56, 2.6)
+engine_force = 10000.0
+use_as_traction = true
+use_as_steering = true
+wheel_rest_length = 0.25
+suspension_travel = 0.4
+suspension_stiffness = 40.0
+suspension_max_force = 8000.0
+damping_compression = 0.4
+damping_relaxation = 0.6
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="right_front_wheel" unique_id=1814044119]
+transform = Transform3D(0, -0.2, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_wheel")
+surface_material_override/0 = SubResource("StandardMaterial3D_tire")
+
+[node name="left_front_wheel" type="VehicleWheel3D" parent="." unique_id=1835851437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, -0.56, 2.6)
+engine_force = 10000.0
+use_as_traction = true
+use_as_steering = true
+wheel_rest_length = 0.25
+suspension_travel = 0.4
+suspension_stiffness = 40.0
+suspension_max_force = 8000.0
+damping_compression = 0.4
+damping_relaxation = 0.6
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="left_front_wheel" unique_id=661679070]
+transform = Transform3D(0, -0.2, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_wheel")
+surface_material_override/0 = SubResource("StandardMaterial3D_tire")
+
+[node name="right_back_wheel" type="VehicleWheel3D" parent="." unique_id=1276716530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, -0.56, -2.4)
+engine_force = 10000.0
+use_as_traction = true
+wheel_rest_length = 0.25
+suspension_travel = 0.4
+suspension_stiffness = 40.0
+suspension_max_force = 8000.0
+damping_compression = 0.4
+damping_relaxation = 0.6
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="right_back_wheel" unique_id=391743885]
+transform = Transform3D(0, -0.2, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_wheel")
+surface_material_override/0 = SubResource("StandardMaterial3D_tire")
+
+[node name="left_back_wheel" type="VehicleWheel3D" parent="." unique_id=142488158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, -0.56, -2.4)
+engine_force = 10000.0
+use_as_traction = true
+wheel_rest_length = 0.25
+suspension_travel = 0.4
+suspension_stiffness = 40.0
+suspension_max_force = 8000.0
+damping_compression = 0.4
+damping_relaxation = 0.6
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="left_back_wheel" unique_id=700577411]
+transform = Transform3D(0, -0.2, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_wheel")
+surface_material_override/0 = SubResource("StandardMaterial3D_tire")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=671960182]
+top_level = true
+current = true
+fov = 70.0
+far = 1500.0
+script = ExtResource("3_cam")

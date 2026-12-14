@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://cmbgwmqupl6si"]
+
+[ext_resource type="PackedScene" uid="uid://wfjsl6snwioy" path="res://scenes/evo.tscn" id="1_87ub3"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.25, 0.48, 0.85, 1)
+sky_horizon_color = Color(0.68, 0.78, 0.9, 1)
+ground_bottom_color = Color(0.45, 0.4, 0.33, 1)
+ground_horizon_color = Color(0.68, 0.78, 0.9, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+ambient_light_color = Color(0.75, 0.8, 0.9, 1)
+ambient_light_energy = 0.8
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.68, 0.78, 0.9, 1)
+fog_density = 0.0015
+
+[sub_resource type="BoxMesh" id="BoxMesh_g5n2x"]
+size = Vector3(1000, 0.5, 1000)
+
+[sub_resource type="Gradient" id="Gradient_dirt"]
+colors = PackedColorArray(0.36, 0.24, 0.14, 1, 0.58, 0.42, 0.26, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dirt"]
+frequency = 0.03
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dirt"]
+noise = SubResource("FastNoiseLite_dirt")
+color_ramp = SubResource("Gradient_dirt")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+albedo_texture = SubResource("NoiseTexture2D_dirt")
+uv1_scale = Vector3(0.05, 0.05, 0.05)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(1000, 0.5, 1000)
+
+[node name="Node3D" type="Node3D" unique_id=429129471]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2730007]
+environment = SubResource("Environment_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=294961357]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 50, 0)
+light_energy = 1.2
+shadow_enabled = true
+directional_shadow_max_distance = 150.0
+
+[node name="evo" parent="." unique_id=1793409503 instance=ExtResource("1_87ub3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1561572768]
+mesh = SubResource("BoxMesh_g5n2x")
+surface_material_override/0 = SubResource("StandardMaterial3D_ground")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=716978995]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=409781443]
+shape = SubResource("BoxShape3D_ground")
